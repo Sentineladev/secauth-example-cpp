@@ -2,6 +2,8 @@
 
 Cliente de demonstração da API desktop v2 com **credencial revogável por rotação da Secret Key**, cadastro, login, renovação e logout. O executável **não recebe a Secret Key mestra**.
 
+Também tem a [versão em C# para Windows](examples/csharp), com o mesmo protocolo e cadastro sem e-mail.
+
 ## Cadastro e login no aplicativo
 
 Para cadastrar no aplicativo, informe **usuário, senha e licença**. Para entrar depois, use **usuário e senha**. O app não pede nem envia e-mail. Isso não altera o login ou a recuperação de senha do site.
@@ -102,4 +104,4 @@ A ofuscação XOR de strings não deve ser interpretada como confidencialidade c
 
 ## Compatibilidade entre linguagens
 
-A **Secret Key** permanece no servidor. A **Client Key** é a credencial de autenticação utilizada por clientes autorizados, independentemente da linguagem. Futuros SDKs C#, Python e outros deverão usar a mesma credencial no cabeçalho `X-Desktop-Key` do protocolo v2 atual. A redefinição das chaves no painel invalida a Client Key anterior em todas as linguagens.
+A **Secret Key** permanece no servidor. A **Client Key** é a credencial de autenticação utilizada por clientes autorizados, independentemente da linguagem. O exemplo em C# usa, e futuros SDKs Python e outros deverão usar, a mesma credencial no cabeçalho `X-Desktop-Key` do protocolo v2 atual. A redefinição das chaves no painel invalida a Client Key anterior em todas as linguagens.
