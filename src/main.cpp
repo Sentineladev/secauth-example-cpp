@@ -137,14 +137,13 @@ void Run(SecAuth::Client& client) {
             if (option == "1") {
                 std::cout << "\n  Registar licença\n\n";
                 const std::string username = Ask("Usuário      : ");
-                const std::string email = Ask("E-mail       : ");
                 const std::string password = Ask("Palavra-passe: ", true);
                 const std::string license = Ask("Licença      : ");
-                if (username.empty() || email.empty() || password.empty() || license.empty()) {
+                if (username.empty() || password.empty() || license.empty()) {
                     Fail("Preencha todos os campos.");
                 } else {
                     Clear();
-                    client.Register(username, email, password, license);
+                    client.Register(username, password, license);
                     std::cout << kGood << "\n  Conta criada. Use a opção 2 para iniciar sessão.\n" << kReset;
                 }
             } else if (option == "2") {

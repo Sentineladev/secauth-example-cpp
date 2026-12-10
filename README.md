@@ -2,6 +2,12 @@
 
 Cliente de demonstração da API desktop v2 com **credencial revogável por rotação da Secret Key**, cadastro, login, renovação e logout. O executável **não recebe a Secret Key mestra**.
 
+## Cadastro e login no aplicativo
+
+Para cadastrar no aplicativo, informe **usuário, senha e licença**. Para entrar depois, use **usuário e senha**. O app não pede nem envia e-mail. Isso não altera o login ou a recuperação de senha do site.
+
+Se você já usa uma cópia do SDK, atualize a chamada para `Register(usuario, senha, licenca)`. O build atualizado precisa do backend desktop v2 com cadastro sem e-mail.
+
 ## Configuração para Visual Studio
 
 1. Entre no painel da aplicação em https://panel.getsecauth.com e abra **Configurações**.

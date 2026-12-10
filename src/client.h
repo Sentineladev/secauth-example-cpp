@@ -20,8 +20,8 @@ public:
     Client(const Client&) = delete;
     Client& operator=(const Client&) = delete;
 
-    void Register(const std::string& username, const std::string& email,
-                  const std::string& password, const std::string& license);
+    void Register(const std::string& username, const std::string& password,
+                  const std::string& license);
     Profile Login(const std::string& username, const std::string& password);
     Profile Refresh();
     bool Logout();
