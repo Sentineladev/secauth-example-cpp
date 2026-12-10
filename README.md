@@ -2,7 +2,7 @@
 
 Cliente de demonstração da API desktop v2 com **credencial revogável por rotação da Secret Key**, cadastro, login, renovação e logout. O executável **não recebe a Secret Key mestra**.
 
-Também tem a [versão em C# para Windows](examples/csharp), com o mesmo protocolo e cadastro sem e-mail.
+[Todos os exemplos do SecAuth](https://github.com/Sentineladev/secauth-examples) · [Repositório do C#](https://github.com/Sentineladev/secauth-example-csharp)
 
 ## Cadastro e login no aplicativo
 
@@ -104,4 +104,4 @@ A ofuscação XOR de strings não deve ser interpretada como confidencialidade c
 
 ## Compatibilidade entre linguagens
 
-A **Secret Key** permanece no servidor. A **Client Key** é a credencial de autenticação utilizada por clientes autorizados, independentemente da linguagem. O exemplo em C# usa, e futuros SDKs Python e outros deverão usar, a mesma credencial no cabeçalho `X-Desktop-Key` do protocolo v2 atual. A redefinição das chaves no painel invalida a Client Key anterior em todas as linguagens.
+A **Secret Key** permanece no servidor. A **Client Key** é a credencial de autenticação utilizada por clientes autorizados, independentemente da linguagem. O [exemplo em C#](https://github.com/Sentineladev/secauth-example-csharp) usa, e futuros SDKs Python e outros deverão usar, a mesma credencial no cabeçalho `X-Desktop-Key` do protocolo v2 atual. A redefinição das chaves no painel invalida a Client Key anterior em todas as linguagens.
