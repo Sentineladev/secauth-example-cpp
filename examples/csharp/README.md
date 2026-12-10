@@ -9,15 +9,15 @@ Cliente de console e classe reutilizável para **WinForms/WPF em .NET moderno**.
 ## Rodar
 
 1. Instale o [SDK do .NET 10 para Windows](https://dotnet.microsoft.com/download/dotnet/10.0).
-2. No painel SecAuth, abra a sua aplicação e anote o App ID, o nome exato, a versão e a **Client Key**. Não use a **Secret Key** no cliente.
-3. Neste diretório, execute `dotnet run --project SecAuth.Example.csproj`. Informe os valores no terminal. Use uma aplicação e uma licença de teste que você administra.
+2. No painel SecAuth, abra a sua aplicação e preencha `AppId`, `AppName`, `AppVersion` e `ClientKey` no arquivo [`AppConfig.cs`](AppConfig.cs). Os campos vêm em branco. Não use a **Secret Key** e não publique o arquivo com valores reais.
+3. Neste diretório, execute `dotnet run --project SecAuth.Example.csproj`. O console abre direto no menu. Use uma aplicação e uma licença de teste que você administra.
 4. Cadastre pela opção 1, entre pela opção 2 e teste a renovação e o logout.
 
 ## Integrar com WinForms/WPF
 
 Inclua `SecAuthClient.cs` no seu projeto Windows e chame `RegisterAsync(usuario, senha, licenca)`, `LoginAsync(usuario, senha)`, `RefreshAsync()` e `LogoutAsync()` com `await`. Mantenha uma única instância, faça as renovações periódicas como no console e confirme `IsAuthorized` antes de liberar recursos. Encerre o loop de renovação antes de descarregar o cliente. `LogoutAsync()` retorna falso se a sessão local foi encerrada, mas o servidor não confirmou a revogação.
 
-O identificador de dispositivo é compatível com o exemplo C++ no mesmo Windows e para o mesmo App ID. O valor bruto do Windows não é transmitido. Nada é salvo no disco por padrão. Não coloque chaves reais no GitHub; uma Client Key embutida em um binário distribuído é recuperável. A Secret Key mestra nunca vai para o executável. A validação de licença permanece no servidor.
+O `device` é o identificador calculado automaticamente pelo aplicativo, não um campo de configuração. Ele é compatível com o exemplo C++ no mesmo Windows e para o mesmo App ID. O valor bruto do Windows não é transmitido. Nada é salvo no disco por padrão. Não coloque chaves reais no GitHub; uma Client Key embutida em um binário distribuído é recuperável. A Secret Key mestra nunca vai para o executável. A validação de licença permanece no servidor.
 
 ## Teste sem conta real
 
