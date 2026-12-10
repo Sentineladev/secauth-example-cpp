@@ -1,0 +1,26 @@
+# SecAuth: exemplo C# para Windows
+
+Cliente de console e classe reutilizável para **WinForms/WPF em .NET moderno**. Usa a API desktop v2 já publicada e não precisa de pacotes NuGet de terceiros. Não é um projeto de .NET Framework antigo.
+
+- Cadastro: usuário, senha e licença.
+- Login: usuário e senha. Nenhum e-mail é pedido ou enviado pelo aplicativo.
+- Renovação da sessão a cada 30 segundos. O acesso cessa após 90 segundos sem confirmação, antes disso se a licença expirar, e imediatamente em caso de revogação ou versão recusada pelo servidor.
+
+## Rodar
+
+1. Instale o [SDK do .NET 10 para Windows](https://dotnet.microsoft.com/download/dotnet/10.0).
+2. No painel SecAuth, abra a sua aplicação e anote o App ID, o nome exato, a versão e a **Client Key**. Não use a **Secret Key** no cliente.
+3. Neste diretório, execute `dotnet run --project SecAuth.Example.csproj`. Informe os valores no terminal. Use uma aplicação e uma licença de teste que você administra.
+4. Cadastre pela opção 1, entre pela opção 2 e teste a renovação e o logout.
+
+## Integrar com WinForms/WPF
+
+Inclua `SecAuthClient.cs` no seu projeto Windows e chame `RegisterAsync(usuario, senha, licenca)`, `LoginAsync(usuario, senha)`, `RefreshAsync()` e `LogoutAsync()` com `await`. Mantenha uma única instância, faça as renovações periódicas como no console e confirme `IsAuthorized` antes de liberar recursos. Encerre o loop de renovação antes de descarregar o cliente. `LogoutAsync()` retorna falso se a sessão local foi encerrada, mas o servidor não confirmou a revogação.
+
+O identificador de dispositivo é compatível com o exemplo C++ no mesmo Windows e para o mesmo App ID. O valor bruto do Windows não é transmitido. Nada é salvo no disco por padrão. Não coloque chaves reais no GitHub; uma Client Key embutida em um binário distribuído é recuperável. A Secret Key mestra nunca vai para o executável. A validação de licença permanece no servidor.
+
+## Teste sem conta real
+
+`dotnet run --project SecAuth.Example.csproj -- --self-test`
+
+O teste roda com um servidor HTTP simulado, sem rede, e confere o cadastro sem e-mail, as requisições e cabeçalhos, a compatibilidade do dispositivo, o login, a renovação, a expiração e o logout. Não cria usuários, não usa licenças reais e não altera o SecAuth.
