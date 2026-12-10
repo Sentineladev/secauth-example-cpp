@@ -515,11 +515,11 @@ std::string Client::Request(const std::wstring& endpoint, const std::string& bod
     return response;
 }
 
-void Client::Register(const std::string& username, const std::string& email,
-                      const std::string& password, const std::string& license) {
+void Client::Register(const std::string& username, const std::string& password,
+                      const std::string& license) {
     std::lock_guard<std::mutex> lock(stateMutex_);
     Request(L"register", Json::Fields({{"appId", appId_}, {"device", device_}, {"username", username},
-        {"email", email}, {"password", password}, {"license", license}}).Dump());
+        {"password", password}, {"license", license}}).Dump());
 }
 
 Profile Client::Authorize(const std::wstring& endpoint, const std::string& body) {
