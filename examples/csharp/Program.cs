@@ -3,6 +3,12 @@ using System.Text.Json;
 using SecAuth;
 
 if (args is ["--self-test"]) return await SelfTest.RunAsync();
+if (!AppConfig.IsConfigured)
+{
+    Console.Error.WriteLine("Preencha AppId, AppName, AppVersion e ClientKey no arquivo AppConfig.cs antes de executar.");
+    return 1;
+}
+
 if (!OperatingSystem.IsWindows())
 {
     Console.Error.WriteLine("O exemplo interativo usa o identificador de dispositivo do Windows.");
@@ -12,7 +18,7 @@ if (!OperatingSystem.IsWindows())
 try
 {
     using var client = new SecAuthClient(
-        Read("App ID: "), Read("Nome da aplicação: "), Read("Versão da aplicação: "), ReadSecret("Client Key: "));
+        AppConfig.AppId, AppConfig.AppName, AppConfig.AppVersion, AppConfig.ClientKey);
     using var stop = new CancellationTokenSource();
     var refresh = RefreshInBackgroundAsync(client, stop.Token);
     try
