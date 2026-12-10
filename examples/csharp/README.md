@@ -10,8 +10,8 @@ Cliente de console e classe reutilizável para **WinForms/WPF em .NET moderno**.
 
 1. Instale o [SDK do .NET 10 para Windows](https://dotnet.microsoft.com/download/dotnet/10.0).
 2. No painel SecAuth, abra a sua aplicação e preencha `AppId`, `AppName`, `AppVersion` e `ClientKey` no arquivo [`AppConfig.cs`](AppConfig.cs). Os campos vêm em branco. Não use a **Secret Key** e não publique o arquivo com valores reais.
-3. Neste diretório, execute `dotnet run --project SecAuth.Example.csproj`. O console abre direto no menu. Use uma aplicação e uma licença de teste que você administra.
-4. Cadastre pela opção 1, entre pela opção 2 e teste a renovação e o logout.
+3. Neste diretório, execute `dotnet run --project SecAuth.Example.csproj`. O console abre direto no menu. Se os campos estiverem em branco, mostra um erro de configuração da API sem enviar requisição. Use uma aplicação e uma licença de teste que você administra.
+4. No console: **1. Entrar**, **2. Cadastrar**, **3. Sair**. A opção de cadastro pede a chave de licença. A renovação é automática, e sair encerra a sessão.
 
 ## Integrar com WinForms/WPF
 

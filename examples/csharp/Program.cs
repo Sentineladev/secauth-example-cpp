@@ -5,7 +5,7 @@ using SecAuth;
 if (args is ["--self-test"]) return await SelfTest.RunAsync();
 if (!AppConfig.IsConfigured)
 {
-    Console.Error.WriteLine("Preencha AppId, AppName, AppVersion e ClientKey no arquivo AppConfig.cs antes de executar.");
+    Console.Error.WriteLine("Erro de configuração da API: preencha AppId, AppName, AppVersion e ClientKey em AppConfig.cs.");
     return 1;
 }
 
@@ -23,31 +23,23 @@ try
     var refresh = RefreshInBackgroundAsync(client, stop.Token);
     try
     {
-        Console.WriteLine("\n1: Cadastrar licença   2: Entrar   3: Checar sessão   4: Sair da sessão   0: Fechar");
         while (true)
         {
-            Console.Write("\nOpção: ");
+            Console.WriteLine("\nSecAuth\n1. Entrar\n2. Cadastrar\n3. Sair");
+            Console.Write("Escolha uma opção: ");
             try
             {
                 switch (Console.ReadLine()?.Trim())
                 {
                     case "1":
-                        await client.RegisterAsync(Read("Usuário: "), ReadSecret("Senha: "), ReadSecret("Licença: "));
-                        Console.WriteLine("Cadastro concluído. Entre pela opção 2.");
-                        break;
-                    case "2":
                         await client.LoginAsync(Read("Usuário: "), ReadSecret("Senha: "));
                         Console.WriteLine(client.IsAuthorized ? "Sessão autorizada." : "Sessão não autorizada.");
                         break;
+                    case "2":
+                        await client.RegisterAsync(Read("Usuário: "), ReadSecret("Senha: "), ReadSecret("Digite sua chave de licença: "));
+                        Console.WriteLine("Cadastro concluído. Entre pela opção 1.");
+                        break;
                     case "3":
-                        if (client.HasSession) await client.RefreshAsync();
-                        Console.WriteLine(client.IsAuthorized ? "Sessão autorizada." : "Sessão não autorizada.");
-                        break;
-                    case "4":
-                        Console.WriteLine(await client.LogoutAsync()
-                            ? "Sessão encerrada." : "Sessão local encerrada; revogação no servidor não confirmada.");
-                        break;
-                    case "0":
                     case null:
                         return 0;
                     default:
